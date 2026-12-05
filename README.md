@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-2.5.3-a855f7?style=for-the-badge" alt="Version 2.5.3" />
+  <img src="https://img.shields.io/badge/Version-2.5.4-a855f7?style=for-the-badge" alt="Version 2.5.4" />
   <img src="https://img.shields.io/badge/Platform-Android%208.0%2B-6d28d9?style=for-the-badge" alt="Android 8.0+" />
   <img src="https://img.shields.io/badge/Cost-Free%20%E2%80%A2%20No%20Ads-c084fc?style=for-the-badge" alt="Free" />
 </p>
