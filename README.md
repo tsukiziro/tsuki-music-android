@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-2.5.9-a855f7?style=for-the-badge" alt="Version 2.5.9" />
+  <img src="https://img.shields.io/badge/Version-2.6.0-a855f7?style=for-the-badge" alt="Version 2.6.0" />
   <img src="https://img.shields.io/badge/Platform-Android%208.0%2B-6d28d9?style=for-the-badge" alt="Android 8.0+" />
   <img src="https://img.shields.io/badge/Cost-Free%20%E2%80%A2%20No%20Ads-c084fc?style=for-the-badge" alt="Free" />
 </p>
@@ -19,7 +19,7 @@
 ## Features
 
 - **Spotify-Style Mobile Layout in Cantarella Violet**: Smooth 4-tab bottom navigation (*Home*, *Search*, *Your Library*, *Queue*), slide-out profile drawer, floating mini-player with live progress bar, and full-screen Now Playing sheet.
-- **Stylish Reels Mode & Shareable Links**: Open **Stylish Reels Mode** from Now Playing `⋮` for full-screen custom wallpaper + blurred tracklist + glowing synced lyrics, or share Lyrics Cards with a smart playback/download link (`tsukimusic://` + APK fallback).
+- **Stylish Reels Mode & Instagram-Style Studio**: Open **Reels Mode** from Now Playing `⋮` with customizable Song Queue Stack, Lyrics visibility, drag-anywhere position & font size, 60fps word-by-word **Karaoke**, **Typewriter**, **Dynamic**, **Flow**, and **[A] Box** animations, sync offset (`±2.0s`), and **Tsuki Music** watermark.
 - **Custom Image Theme & Wallpaper**: Upload any photo from your gallery to automatically recolor the entire mobile UI (accent buttons, navigation, player glow, system bars) with customizable wallpaper blur & readability dim sliders.
 - **Native Background Playback & Lock-Screen Like ♥**: Powered by AndroidX Media3 (`ExoPlayer` + `MediaSessionService`) with a custom lock-screen & notification **Like ♥** action synced directly with your library.
 - **Desktop ↔ Android Live Handoff**: Automatically syncs your active song, timestamp, and queue via Firebase so you can resume seamlessly between **Tsuki Music** on Windows and Android.
@@ -38,7 +38,7 @@
 ## Download & Installation (Android)
 
 1. Go to the **[Releases](https://github.com/tsukiziro/tsuki-music-android/releases)** page of this repository.
-2. Download the latest **`TsukiMusic-v2.5.9.apk`** (or **`TsukiMusic.apk`**).
+2. Download the latest **`TsukiMusic-v2.6.0.apk`** (or **`TsukiMusic.apk`**).
 3. Open the downloaded `.apk` file on your Android device (allow *"Install unknown apps"* if prompted) and launch **Tsuki Music**.
 
 ---
