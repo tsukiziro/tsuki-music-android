@@ -1,7 +1,11 @@
+<p align="center">
+  <img src="assets/banner.jpg" alt="Tsuki Music — Cantarella Edition Banner" width="100%" />
+</p>
+
 <h1 align="center">Tsuki Music — Android (Cantarella Edition)</h1>
 
 <p align="center">
-  <strong>A fast, ad-free Android music player featuring a Spotify-style mobile experience, Cantarella-inspired dark violet UI, background Media3 playback, and live synced lyrics.</strong>
+  <strong>A fast, ad-free Android music player featuring a Spotify-style mobile experience, Cantarella-inspired dark violet UI, background Media3 playback, home screen widget, and live synced lyrics.</strong>
 </p>
 
 <p align="center">
@@ -16,12 +20,13 @@
 
 - **Spotify-Style Mobile Layout in Cantarella Violet**: Smooth 4-tab bottom navigation (*Home*, *Search*, *Your Library*, *Queue*), slide-out profile drawer, floating mini-player with live progress bar, and full-screen Now Playing sheet.
 - **Native Background Playback & Lock-Screen Controls**: Powered by AndroidX Media3 (`ExoPlayer` + `MediaSessionService`) so music keeps playing seamlessly with the screen off.
-- **Instant Multi-Client Audio Streaming**: Resilient streaming pipeline with automatic fallback for reliable playback.
-- **Home Discovery & Browse All**: Curated category pills (*All*, *Music*, *Hindi*, *Anime*, *Electronic*), quick-pick recent grid, and colorful genre/mood browse cards.
+- **Home Screen Music Widget**: Cantarella-styled Android launcher widget with album art, track info, and Play/Pause/Previous/Next controls.
+- **Bluetooth Auto-Resume**: Automatically resumes playback when your earbuds or Bluetooth audio device connects (toggleable in Settings).
+- **Live Search Autocomplete & History**: Instant YouTube search suggestions as you type along with tappable recent search history.
+- **5-Band Equalizer, Bass Boost, Speed & Sleep Timer**: Built-in hardware EQ presets, custom sliders, playback speed control, and auto-pause sleep timer.
 - **Live Time-Synced Lyrics**: Integrated synced lyrics inside the Now Playing view — tap any lyric line to jump straight to that timestamp.
-- **Playlists, Liked Songs & Listening History**: Create unlimited playlists, save liked tracks, manage your Up Next queue, and review listening history.
-- **Optional Cloud Sync & Account Profile**: Sign in with email verification (Firebase) to keep your profile & stats synced, or listen immediately in Guest Mode.
-- **Built-In In-App Auto-Updater**: Checks GitHub Releases for new APK versions and downloads/launches the Android installer right inside the app.
+- **Local Music, Playlists, Likes & Cloud Sync**: Play local device audio, organize playlists, manage your *Tsuki Radio* / Up Next queue, and optionally sync your library with Firebase or listen in Guest Mode.
+- **Built-In In-App Auto-Updater**: Checks GitHub Releases for new APK versions and launches the Android installer directly in-app.
 
 ---
 
@@ -33,8 +38,15 @@
 
 ---
 
+## Download Desktop Version (Windows)
+
+Looking for **Tsuki Music** on PC? Download the official Windows desktop edition here:
+
+- **[Tsuki Music Desktop Releases (Windows)](https://github.com/tsukiziro/tsuki-music/releases)**
+
+---
+
 ## License
 
 Copyright © 2026 **tsukiziro**. All rights reserved.  
 See [LICENSE](LICENSE) for full terms.
-
