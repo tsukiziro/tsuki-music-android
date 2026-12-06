@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-2.5.5-a855f7?style=for-the-badge" alt="Version 2.5.5" />
+  <img src="https://img.shields.io/badge/Version-2.5.6-a855f7?style=for-the-badge" alt="Version 2.5.6" />
   <img src="https://img.shields.io/badge/Platform-Android%208.0%2B-6d28d9?style=for-the-badge" alt="Android 8.0+" />
   <img src="https://img.shields.io/badge/Cost-Free%20%E2%80%A2%20No%20Ads-c084fc?style=for-the-badge" alt="Free" />
 </p>
@@ -19,7 +19,10 @@
 ## Features
 
 - **Spotify-Style Mobile Layout in Cantarella Violet**: Smooth 4-tab bottom navigation (*Home*, *Search*, *Your Library*, *Queue*), slide-out profile drawer, floating mini-player with live progress bar, and full-screen Now Playing sheet.
-- **Native Background Playback & Lock-Screen Controls**: Powered by AndroidX Media3 (`ExoPlayer` + `MediaSessionService`) so music keeps playing seamlessly with the screen off.
+- **Native Background Playback & Lock-Screen Like ♥**: Powered by AndroidX Media3 (`ExoPlayer` + `MediaSessionService`) with a custom lock-screen & notification **Like ♥** action synced directly with your library.
+- **Desktop ↔ Android Live Handoff**: Automatically syncs your active song, timestamp, and queue via Firebase so you can resume seamlessly between **Tsuki Music** on Windows and Android.
+- **Shareable Cantarella Lyrics Cards**: Select up to 5 synced or plain lyric lines to generate **Cantarella**, **Obsidian**, or **Album Prism** cards (`1:1` Square or `9:16` Story) ready to share on Instagram Stories or WhatsApp.
+- **Listening Stats ("Tsuki Recap")**: Live listening time, plays, top artists, and most-played songs (*This Week*, *This Month*, *All-Time*) right inside the profile drawer.
 - **Home Screen Music Widget**: Cantarella-styled Android launcher widget with album art, track info, and Play/Pause/Previous/Next controls.
 - **Bluetooth Auto-Resume**: Automatically resumes playback when your earbuds or Bluetooth audio device connects (toggleable in Settings).
 - **Live Search Autocomplete & History**: Instant YouTube search suggestions as you type along with tappable recent search history.
@@ -33,7 +36,7 @@
 ## Download & Installation (Android)
 
 1. Go to the **[Releases](https://github.com/tsukiziro/tsuki-music-android/releases)** page of this repository.
-2. Download the latest **`TsukiMusic.apk`** (or `app-release.apk`).
+2. Download the latest **`TsukiMusic-v2.5.6.apk`** (or **`TsukiMusic.apk`**).
 3. Open the downloaded `.apk` file on your Android device (allow *"Install unknown apps"* if prompted) and launch **Tsuki Music**.
 
 ---
