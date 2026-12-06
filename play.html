@@ -7,7 +7,7 @@
   <style>
     :root {
       --bg: #0b0912;
-      --card: rgba(22, 17, 38, 0.9);
+      --card: rgba(22, 17, 38, 0.94);
       --accent: #a855f7;
       --accent-hover: #c084fc;
       --text: #f5f3ff;
@@ -17,7 +17,7 @@
     body {
       min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at 50% 15%, rgba(168, 85, 247, 0.32), #08060e 65%);
+      background: radial-gradient(circle at 50% 15%, rgba(168, 85, 247, 0.34), #08060e 66%);
       color: var(--text);
       display: flex;
       align-items: center;
@@ -28,7 +28,7 @@
       width: 100%;
       max-width: 390px;
       background: var(--card);
-      border: 1px solid rgba(192, 132, 252, 0.28);
+      border: 1px solid rgba(192, 132, 252, 0.32);
       border-radius: 22px;
       padding: 24px 20px;
       text-align: center;
@@ -40,18 +40,18 @@
       gap: 8px;
       font-size: 13px;
       font-weight: 800;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.6px;
       color: var(--accent-hover);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .cover {
-      width: 168px;
-      height: 168px;
+      width: 176px;
+      height: 176px;
       border-radius: 16px;
       object-fit: cover;
       margin: 0 auto 16px;
       display: block;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
       background: #1c1530;
     }
     h1 {
@@ -74,6 +74,8 @@
       font-weight: 800;
       text-decoration: none;
       margin-bottom: 10px;
+      cursor: pointer;
+      border: none;
       transition: transform 0.14s ease;
     }
     .btn:active { transform: scale(0.97); }
@@ -86,10 +88,17 @@
       border: 1px solid rgba(192, 132, 252, 0.3);
       color: var(--text);
     }
+    .direct-link {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
     .hint {
       font-size: 12px;
       color: var(--muted);
-      margin-top: 8px;
+      margin-top: 10px;
       line-height: 1.45;
     }
   </style>
@@ -98,11 +107,12 @@
   <div class="card">
     <div class="brand">TSUKI MUSIC</div>
     <img id="cover" class="cover" src="assets/banner.jpg" alt="Cover" />
-    <h1 id="title">Shared Track</h1>
-    <div id="artist" class="artist">Open in Tsuki Music</div>
+    <h1 id="title">Shared Song</h1>
+    <div id="artist" class="artist">Tap below to listen</div>
     <a id="open-btn" class="btn btn-primary" href="#">Open in Tsuki Music</a>
     <a id="dl-btn" class="btn btn-secondary" href="https://github.com/tsukiziro/tsuki-music-android/releases/latest">Download Tsuki Music APK</a>
-    <div class="hint">Already installed? Tap <strong>Open in Tsuki Music</strong> to play directly. New here? Download the latest Android APK above.</div>
+    <a id="direct-btn" class="direct-link" href="#">Try direct app launch</a>
+    <div id="hint" class="hint">Already installed? Tap <strong>Open in Tsuki Music</strong>. New user? Tap <strong>Download Tsuki Music APK</strong>.</div>
   </div>
 
   <script>
@@ -110,30 +120,48 @@
       const RELEASES_URL = "https://github.com/tsukiziro/tsuki-music-android/releases/latest";
       const params = new URLSearchParams(window.location.search);
       const id = (params.get("id") || "").trim();
-      const title = (params.get("t") || "Shared Song").trim();
-      const artist = (params.get("a") || "Tsuki Music").trim();
+      const titleParam = (params.get("t") || "").trim();
+      const artistParam = (params.get("a") || "").trim();
 
-      document.getElementById("title").textContent = title;
-      document.getElementById("artist").textContent = artist;
+      const titleEl = document.getElementById("title");
+      const artistEl = document.getElementById("artist");
+      const coverEl = document.getElementById("cover");
+
+      titleEl.textContent = titleParam || "Shared Song";
+      artistEl.textContent = artistParam || "Tsuki Music";
+
       if (id) {
-        document.getElementById("cover").src = "https://i.ytimg.com/vi/" + encodeURIComponent(id) + "/hqdefault.jpg";
+        const hq = "https://i.ytimg.com/vi/" + encodeURIComponent(id) + "/hqdefault.jpg";
+        const mq = "https://i.ytimg.com/vi/" + encodeURIComponent(id) + "/mqdefault.jpg";
+        coverEl.onerror = function () {
+          if (coverEl.src !== mq) coverEl.src = mq;
+          else coverEl.src = "assets/banner.jpg";
+        };
+        coverEl.src = hq;
+
+        if (!titleParam) {
+          fetch("https://noembed.com/embed?url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + id))
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+              if (d && d.title) titleEl.textContent = d.title;
+              if (d && d.author_name && !artistParam) artistEl.textContent = d.author_name;
+            })
+            .catch(function () {});
+        }
       }
 
-      const query = "id=" + encodeURIComponent(id) + "&t=" + encodeURIComponent(title) + "&a=" + encodeURIComponent(artist);
+      const qParts = ["id=" + encodeURIComponent(id)];
+      if (titleParam) qParts.push("t=" + encodeURIComponent(titleParam));
+      if (artistParam) qParts.push("a=" + encodeURIComponent(artistParam));
+      const query = qParts.join("&");
+
       const customScheme = "tsukimusic://play?" + query;
-      const intentUrl = "intent://play?" + query + "#Intent;scheme=tsukimusic;package=com.tsukimusic.android;S.browser_fallback_url=" + encodeURIComponent(RELEASES_URL) + ";end";
+      const intentUrl = "intent://play?" + query + "#Intent;scheme=tsukimusic;package=com.tsukimusic.android;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=" + encodeURIComponent(RELEASES_URL) + ";end";
 
       const isAndroid = /Android/i.test(navigator.userAgent || "");
-      const openBtn = document.getElementById("open-btn");
-      openBtn.href = isAndroid ? intentUrl : customScheme;
-
-      if (isAndroid && id) {
-        setTimeout(function () {
-          window.location.href = intentUrl;
-        }, 250);
-      }
+      document.getElementById("open-btn").href = isAndroid ? intentUrl : customScheme;
+      document.getElementById("direct-btn").href = customScheme;
     })();
   </script>
 </body>
 </html>
-
