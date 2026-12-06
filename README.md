@@ -19,7 +19,7 @@
 ## Features
 
 - **Spotify-Style Mobile Layout in Cantarella Violet**: Smooth 4-tab bottom navigation (*Home*, *Search*, *Your Library*, *Queue*), slide-out profile drawer, floating mini-player with live progress bar, and full-screen Now Playing sheet.
-- **Stylish Reels Mode & Instagram-Style Studio**: Open **Reels Mode** from Now Playing `⋮` with customizable Song Queue Stack, Lyrics visibility, drag-anywhere position & font size, 60fps word-by-word **Karaoke**, **Typewriter**, **Dynamic**, **Flow**, and **[A] Box** animations, sync offset (`±2.0s`), and **Tsuki Music** watermark.
+- **Stylish Reels Mode & Instagram-Style Studio**: Open **Reels Mode** from Now Playing `⋮` with customizable Song Queue Stack, Lyrics visibility, drag-anywhere position & font size, 60fps word-by-word **Karaoke**, **Typewriter**, **Dynamic**, and **Flow** animations, sync offset (`±2.0s`), and **Tsuki Music** watermark.
 - **Custom Image Theme & Wallpaper**: Upload any photo from your gallery to automatically recolor the entire mobile UI (accent buttons, navigation, player glow, system bars) with customizable wallpaper blur & readability dim sliders.
 - **Native Background Playback & Lock-Screen Like ♥**: Powered by AndroidX Media3 (`ExoPlayer` + `MediaSessionService`) with a custom lock-screen & notification **Like ♥** action synced directly with your library.
 - **Desktop ↔ Android Live Handoff**: Automatically syncs your active song, timestamp, and queue via Firebase so you can resume seamlessly between **Tsuki Music** on Windows and Android.
